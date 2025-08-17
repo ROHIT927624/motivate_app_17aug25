@@ -1,0 +1,40 @@
+<html>
+<head>
+    <title>Motivational Msg App by Rohit Gaikwad</title>
+	<style>
+	*{font-size:40px;text-align:center;}
+	body{background-color:linen;}
+	h2{border:solid;border-radius:30px}
+	input{background-color:black; color: linen; border-radius:20px; width: 200px;}
+	</style>
+</head>
+    <body>
+    <h1>Motivational msg App</h1>
+    <form onsubmit={gm()}>
+        <input type="submit" value="Get Msg"/>
+    </form>
+    <h2 id="msg"/>
+	<h2 id="aut"/>
+
+	<script>
+		function gm()
+		{
+			event.preventDefault();
+			let msg = document.getElementById("msg");
+			let aut = document.getElementById("aut");
+			
+			let url = "https://quotes-api-self.vercel.app/quote";
+			fetch(url)
+			.then(res=>res.json())
+			.then(data=>{
+					msg.innerHTML=data.quote;
+					aut.innerHTML=data.author;
+				})
+				.catch(err=>{
+					console.log("issue" + err);
+					});
+		}
+	</script>
+	
+</body>
+</html>
